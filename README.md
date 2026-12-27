@@ -39,6 +39,28 @@ minutes each and were stopped for time.
 
 Per-run table: `results/atn_islands.csv`.
 
+## Two-patch food chain: when does dispersal synchronise patches?
+
+`two_patch_sync/` holds a smaller, analytically tractable companion model: a three-level Hastings–Powell
+food chain (plant, consumer, predator) in each of two patches, with consumers and predators dispersing at
+rate D and plants not dispersing. `b1` sets the saturation of plant consumption (higher = more enriched,
+chaotic dynamics).
+
+![Synchrony threshold](two_patch_sync/fig_sync_threshold.png)
+
+- **Derivation.** For the difference δ between patches, linearising about the synchronous state gives
+  δ' = [J(s(t)) − 2D·Γ] δ, with Γ = diag(0, 1, 1) because plants do not disperse. Synchrony is locally stable
+  when the transverse Lyapunov exponent λ⊥(D) of this equation is negative. At D = 0, λ⊥ equals the largest
+  Lyapunov exponent of one patch, which serves as a check.
+- **Threshold.** In the chaotic regime (b1 = 2.8–5.0), λ⊥ turns negative at D ≈ 0.004–0.005
+  (`lyapunov_perp.csv`). At low enrichment (b1 ≤ 2.2) the single patch is periodic and λ⊥ < 0 for any D ≥ 0.
+- **Simulation check.** From 6 random starts per D, the patches are in sync 100 % of the time from D = 0.004
+  at b1 = 3.0, and from D = 0.001 at b1 = 2.2. Below the threshold at b1 = 3.0 they are in sync only part of the
+  time and keep slipping in and out of it (`time_in_sync.csv`).
+
+Reproduce (about 5 minutes): `python two_patch_sync/sync_threshold.py two_patch_sync`
+(add `--plot-only` to redraw the figure from the CSVs).
+
 ## Reproduce
 ```bash
 pip install -r requirements.txt
